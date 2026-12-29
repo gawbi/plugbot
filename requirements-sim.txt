@@ -1,0 +1,9 @@
+# MuJoCo 시뮬레이션 연구와 tests/ 용. 실물(LeRobot)과 Isaac Sim 환경은 README의 "다시 돌려 보기"를 따른다.
+# mujoco는 3.17.0으로 고정한다. README와 outputs/*.json의 성공률은 이 버전에서 나온 값이고,
+# 4.2.0에서는 같은 시드로도 숫자가 달라진다(README "다시 돌려 보기"에 적어 둠).
+mujoco==3.17.0
+numpy
+scipy
+matplotlib
+pillow
+pytest

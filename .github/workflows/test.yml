@@ -1,0 +1,21 @@
+name: test
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  sim:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: requirements-sim.txt
+      - name: 의존성 설치 (MuJoCo 3.17.0, 로봇과 GPU 없이)
+        run: pip install -r requirements-sim.txt
+      - name: 파도 모형, 예측, 삽입 실험 재현 테스트
+        run: python -m pytest tests -q -rs

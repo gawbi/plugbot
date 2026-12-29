@@ -231,7 +231,7 @@ python tools/to_lerobot.py data/sim_side --repo-id <HF아이디>/plugbot_sim_sid
 
 ```bash
 # 맥 또는 리눅스, GPU 불필요
-uv venv --python 3.12 .venv && uv pip install --python .venv/bin/python mujoco numpy scipy matplotlib pillow \
+uv venv --python 3.12 .venv && uv pip install --python .venv/bin/python mujoco==3.17.0 numpy scipy matplotlib pillow \
     cadquery opencv-contrib-python trimesh usd-core imageio imageio-ffmpeg
 
 .venv/bin/python run_experiments.py --layout side   # 파고 5단계 × 전략 3개 × 30회 (약 1분)

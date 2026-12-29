@@ -170,7 +170,8 @@ docs/         problem log, portfolio fact sheet and figures, pre-final simulatio
 
 ```bash
 # Simulation study (CPU, Linux or macOS)
-uv venv --python 3.12 .venv && uv pip install --python .venv/bin/python mujoco numpy scipy matplotlib pillow
+uv venv --python 3.12 .venv && uv pip install --python .venv/bin/python -r requirements-sim.txt   # pins mujoco==3.17.0
+.venv/bin/python -m pytest tests -q                               # wave model, prediction, and the 6 cm results row (about 40 s)
 .venv/bin/python tools/compare_predict_follow.py --n 100          # paired predict / follow / static, about 75 s
 
 # Real robot (LeRobot 0.6.1 env, two SO-101s, two cameras; ports in act/env.sh)
@@ -183,6 +184,8 @@ bash act/train.sh plug_train_v4 full act_real_v4                   # ACT, 80k st
 LD_LIBRARY_PATH=~/isaacsim_compat/lib ~/isaacsim_env/bin/python isaac/twin/run_twin.py --render --rand --variants n --out data/twin_render3
 ~/lerobot_env/bin/python isaac/twin/build_dataset.py --render data/twin_render3 --repo plug_twin_v4 --aug
 ```
+
+MuJoCo is pinned to 3.17.0. On 2026-12-30 I reran the study in a clean Linux environment: on 3.17.0 the published table comes out exactly (6 cm waves, 30 runs each: static 6, follow 15, predict 26 successes; the 100-run paired comparison gives follow 46%, predict 88%). An unpinned install now pulls 4.2.0, and the same seeds give 9, 21 and 27. Prediction still wins, but follow moves from 50% to 70%, so these numbers depend on the contact solver and should be read that way. GitHub Actions runs `tests/` on 3.17.0 on every push and checks that the 6 cm row still reproduces. [![test](https://github.com/gawbi/plugbot/actions/workflows/test.yml/badge.svg)](https://github.com/gawbi/plugbot/actions/workflows/test.yml)
 
 Notes on getting Isaac Sim running on this laptop (Ubuntu 26.04, driver 580-open) are in [`CLAUDE.md`](CLAUDE.md) and [`isaac/README.md`](isaac/README.md).
 

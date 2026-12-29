@@ -170,8 +170,9 @@ docs/         문제 기록, 포트폴리오 사실표와 그림, 본선 전 시
 
 ```bash
 # 시뮬레이션 연구(CPU, 리눅스 또는 맥)
-uv venv --python 3.12 .venv && uv pip install --python .venv/bin/python mujoco numpy scipy matplotlib pillow
-.venv/bin/python tools/compare_predict_follow.py --n 100          # 예측, 따라가기, 정지 짝 비교, 약 75초
+uv venv --python 3.12 .venv && uv pip install --python .venv/bin/python -r requirements-sim.txt   # mujoco==3.17.0 고정
+.venv/bin/python -m pytest tests -q                               # 파도 모형, 예측, 파고 6 cm 결과표 재현(약 40초)
+.venv/bin/python tools/compare_predict_follow.py --n 100          # 예측, 따라가기, 정지 짝 비교(약 75초, 느린 CPU에서는 3분쯤)
 
 # 실물 로봇(LeRobot 0.6.1 환경, SO-101 두 대, 카메라 두 대. 포트는 act/env.sh)
 bash act/record_gui.sh                                             # http://127.0.0.1:8200 에서 녹화, 실행, 판정
@@ -183,6 +184,8 @@ bash act/train.sh plug_train_v4 full act_real_v4                   # ACT 8만 �
 LD_LIBRARY_PATH=~/isaacsim_compat/lib ~/isaacsim_env/bin/python isaac/twin/run_twin.py --render --rand --variants n --out data/twin_render3
 ~/lerobot_env/bin/python isaac/twin/build_dataset.py --render data/twin_render3 --repo plug_twin_v4 --aug
 ```
+
+MuJoCo는 3.17.0으로 고정했습니다. 2026-12-30에 깨끗한 리눅스 환경에서 다시 돌려 보니 3.17.0에서는 결과표가 그대로 나왔습니다(파고 6 cm, 30번씩: 정지 6, 따라가기 15, 예측 26번 성공. 100번 짝 비교는 따라가기 46%, 예측 88%). 버전을 정하지 않고 설치하면 들어오는 4.2.0에서는 같은 시드인데도 9, 21, 27번이 나왔습니다. 예측이 가장 많이 꽂는 순서는 같지만 따라가기의 성공률이 50%에서 70%로 올라가, 이 숫자들은 접촉 계산이 바뀌면 달라지는 값이라는 점을 같이 적어 둡니다. 푸시할 때마다 GitHub Actions가 3.17.0에서 `tests/`를 돌려 6 cm 결과표가 그대로 나오는지 확인합니다. [![test](https://github.com/gawbi/plugbot/actions/workflows/test.yml/badge.svg)](https://github.com/gawbi/plugbot/actions/workflows/test.yml)
 
 이 노트북(Ubuntu 26.04, 드라이버 580-open)에서 Isaac Sim을 띄운 방법은 [`CLAUDE.md`](CLAUDE.md)와 [`isaac/README.md`](isaac/README.md)에 적어 두었습니다.
 
