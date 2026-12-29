@@ -72,7 +72,7 @@ The original design also had a gate that waited for a calm moment before inserti
 
 ### Learning from human demonstrations (Real-to-Real)
 
-There are two SO-101 arms. A person moves the leader arm by hand, the follower copies it, and two cameras (front and wrist) are recorded along with the joint values. I collected 134 demonstrations this way, 94 on a static socket and 40 on the moving deck, and trained LeRobot's ACT (Action Chunking Transformer) on them. ACT looks at the camera images and joint state and outputs the next chunk of actions.
+There are two SO-101 arms. A person moves the leader arm by hand, the follower copies it, and two cameras (front and wrist) are recorded along with the joint values. I collected 134 demonstrations this way, 94 on a static socket and 40 on the moving deck, and trained LeRobot's ACT (Action Chunking Transformer) on them. While recording, I also shook the photo box and the camera by hand to imitate waves; how hard, and in how many demonstrations, was not logged. ACT looks at the camera images and joint state and outputs the next chunk of actions.
 
 ### Learning from simulator images (Sim-to-Real)
 
