@@ -81,7 +81,7 @@ RuntimeError: Failed to write 'Torque_Enable' on id_=6 with '0' after 6 tries. [
 - 서버를 바꾸려고 끈 순간 사용자가 막 녹화를 시작한 상태였다. 녹화 프로그램은 따로 떠 있어 계속 돌았지만 버튼(n, r, q)을 받을 길이 끊겼다.
 - 처리: 그 프로세스에 Ctrl+C(SIGINT)를 보내 정상 종료(데이터셋 마무리). 진행 중이던 에피소드는 저장되지 않았고 기존 36개는 그대로(다시 열어 확인).
 - 규칙: 서버를 다시 켜기 전에 `curl -s 127.0.0.1:8200/state`의 `"running": false`를 확인하고, true면 다시 켜지 않는다.
-  남은 녹화 프로세스 찾기: `ps -eo pid,cmd | grep "[r]ecord_preview"` → `kill -INT <pid>`
+  남은 녹화 프로세스는 `ps -eo pid,cmd | grep "[r]ecord_preview"`로 찾아 `kill -INT <pid>`로 끝낸다.
 
 ### 18. 옆면 카메라가 밀림(왼쪽 보충 녹화 중) [2026-11-06]
 ![](troubleshooting/11_side_cam_drift.jpg)
@@ -98,20 +98,20 @@ ConnectionError: Failed to open OpenCVCamera(/dev/v4l/by-id/usb-046d_C270_HD_WEB
 ```
 - 원인: [카메라 켜기]로 미리보기(`act/cam_preview.py`)를 켠 채 녹화 화면 서버를 다시 켜서, 미리보기 두 개가 주인 없이 남아 카메라를 잡고 있었다(`fuser -v /dev/video*`).
 - 해결: 남은 미리보기를 끄고, 서버가 켜질 때와 미리보기를 끌 때 이전 서버가 남긴 `cam_preview.py`도 끄게 고침(`_kill_stray_previews`).
-  카메라 켜기 → 서버 다시 켜기를 해 보고 미리보기가 0개로 정리되는 것을 확인.
+  카메라를 켠 뒤 서버를 다시 켜 보고 미리보기가 0개로 정리되는 것을 확인.
 
 ## 그리퍼 덮개
 
-### 9. 덮개가 마찰로만 끼워져 빠질 수 있음 → 그리퍼가 무는 구조로 [2026-11-03]
+### 9. 덮개가 마찰로만 끼워져 빠질 수 있어 그리퍼가 무는 구조로 바꿈 [2026-11-03]
 - 처음 덮개는 안쪽 사방 0.5 mm 여유. 뽑을 때 덮개가 빠질 수 있었다.
 - 해결: 고정 턱 칸과 움직이는 턱 칸을 나누고 사이에 쐐기 칸막이. 그리퍼를 닫으면 칸막이를 물어 고정.
 
-### 10. 벽이 얇다는 지적 → 보강 [2026-11-04]
+### 10. 벽이 얇다는 지적을 받고 보강 [2026-11-04]
 | USB 파일 단면 확인(구멍 2개 = 칸막이 있음) | 칸막이 단면 |
 |---|---|
 | ![](troubleshooting/08_cover_section_check.png) | ![](troubleshooting/09_cover_septum.png) |
-- 바깥벽 최소 2.35 → 4.4 mm, 칸막이 최소 3.1 → 4.3 mm(`WALL=4.5`, `Q_CLAMP=-0.135`). 지름 약 73 → 79 mm.
-- STL을 float32로 저장할 때 넓이 0인 삼각형 조각이 생겨 '닫힌 몸체' 검사에 걸림 → manifold3d로 정리(`_simplify`).
+- 바깥벽 최소 두께를 2.35 mm에서 4.4 mm로, 칸막이 최소 두께를 3.1 mm에서 4.3 mm로 키움(`WALL=4.5`, `Q_CLAMP=-0.135`). 지름은 약 73 mm에서 79 mm가 됨.
+- STL을 float32로 저장할 때 넓이 0인 삼각형 조각이 생겨 '닫힌 몸체' 검사에 걸려서 manifold3d로 정리(`_simplify`).
 
 ## 소프트웨어
 
