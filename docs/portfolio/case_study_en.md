@@ -10,7 +10,7 @@ I taught a cheap SO-101 arm to plug in from human demonstrations and from simula
 
 ## Real-robot results
 
-After every run a person pressed a success or failure button. The runs were done aboard on 2026-11-09 and 10 on two laptops, and the numbers combine both.
+After every run a person pressed a success or failure button. The runs were done aboard on 2026-11-09 and 10. The demonstration-trained policy's numbers come from one laptop; the twin policy's combine two laptops.
 
 | Training data | Socket | Inserted on its own | 95% CI (Wilson) |
 |---|---|---|---|
