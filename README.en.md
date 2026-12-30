@@ -30,24 +30,26 @@ Summary video (72 s): https://youtu.be/O8kFiWqt6co
 
 Robots already plug in electric cars, because a parked car holds still. A moored ship doesn't. It keeps moving with the waves, so shore power cables are still connected by hand. In the first year of shore power at Busan New Port, 9 of the 19 ships that applied failed to connect ([Finance Today, 2020-08-05](https://www.fntoday.co.kr/news/articleView.html?idxno=227118), in Korean).
 
-I wanted to see whether a cheap open-source arm, the SO-101, could learn that job. I trained an ACT policy from teleoperated human demonstrations, and then trained a second one only on images re-rendered from the same demonstrations inside an Isaac Sim digital twin. Both were tested on the real arm against a moving deck we set up aboard a ferry. The one trained on human demonstrations plugged in 40 times out of 40. The one that had never seen a real photo plugged in 39 out of 40. The whole thing took 11 days, from the first commit on 2026-10-31 to the last judged run on 2026-11-10, and the last three days were spent on a ferry between Busan and Osaka.
+I wanted to see whether a cheap open-source arm, the SO-101, could learn that job. I trained an ACT policy from teleoperated human demonstrations, and then trained a second one only on images re-rendered from the same demonstrations inside an Isaac Sim digital twin. Both were tested on the real arm against a moving deck we set up aboard a ferry. The one trained on human demonstrations plugged in on all 47 judged runs. The one that had never seen a real photo plugged in 39 out of 40. The whole thing took 11 days, from the first commit on 2026-10-31 to the last judged run on 2026-11-10, and the last three days were spent on a ferry between Busan and Osaka.
 
 ## Results
 
 ### Real robot
 
-<img src="outputs/real_results_chart.png" width="760" alt="Real SO-101 results: Real-to-Real 20/20 static and 20/20 moving, Sim-to-Real 20/20 static and 19/20 moving">
+<img src="outputs/real_results_chart.png" width="760" alt="Real SO-101 results: Real-to-Real 20/20 static and 27/27 moving, Sim-to-Real 20/20 static and 19/20 moving">
 
 | Training data | Socket | Inserted on its own | 95% CI (Wilson) |
 |---|---|---|---|
 | Real-to-Real: human teleop demonstrations | static | 20 / 20 | 84–100% |
-| Real-to-Real: human teleop demonstrations | moving deck | 20 / 20 | 84–100% |
+| Real-to-Real: human teleop demonstrations | moving deck | 27 / 27 | 88–100% |
 | Sim-to-Real: Isaac twin renders only | static | 20 / 20 | 84–100% |
 | Sim-to-Real: Isaac twin renders only | moving deck | 19 / 20 | 76–99% |
 
-After every run, a person pressed a success or failure button in the recording UI, which writes a `result.json` for that run. The table is just `tools/tally_rollouts.py` counting those files. The runs were done aboard on 2026-11-09 and 10 on two laptops, and the numbers combine both. The models are `act_real_v4` (80k steps) and `act_twin_v4` (1k steps). Raw numbers are in [`outputs/real_results.json`](outputs/real_results.json).
+After every run, I pressed a success or failure button in the recording UI, which writes a `result.json` for that run. I was the only judge and there was no blinding. The runs were done aboard on 2026-11-09 and 10. The models are `act_real_v4` (80k steps) and `act_twin_v4` (1k steps). Totals are in [`outputs/real_results.json`](outputs/real_results.json), and the per-run list for this laptop is in [`outputs/research/rollout_audit.json`](outputs/research/rollout_audit.json).
 
-Twenty out of twenty doesn't mean it always works. With 20 trials, all you can say at 95% confidence is that the success rate is at least 84%, which is why every rate here comes with an interval.
+The demonstration-trained policy was run 59 times on this laptop. All 47 judged runs (20 static, 27 moving) plugged in. The other 12 runs were never marked, so their outcome isn't on record. The tally made during the contest (2026-11-10, 03:56) combined two laptops and stopped at 20 per condition. Nine more moving-deck runs on this laptop followed and all plugged in, which is why the videos and slides still say 20 for the moving deck. Of the twin policy's 40 runs, 14 (7 static, 7 moving, including the one failure) were measured on another laptop, so this repository holds only their totals.
+
+Twenty out of twenty doesn't mean it always works. With 20 trials, all you can say at 95% confidence is that the success rate is at least 84%, which is why every rate here comes with an interval. Even the 47 judged runs of the demonstration-trained policy only support a rate of at least 92%.
 
 ### Simulation: when to plug in
 
@@ -104,7 +106,7 @@ Devices are opened by serial number (`/dev/serial/by-id`, `/dev/v4l/by-id`), bec
 
 I didn't patch LeRobot. `act/record_preview.py` wraps it and adds a lower limit on the gripper command (matched to where the printed cover blocks the jaw) and up to three retries for torque writes. `act/deck_shaker.py`, which drives the moving deck, stops the deck if the control program dies.
 
-The verdicts are data too. Every autonomous run saves its joints and frames, and the success or failure button writes `result.json`. Every real-robot number in this README is counted from those files.
+The verdicts are data too. Every autonomous run saves its joints and frames, and the success or failure button writes `result.json`. Every real-robot number in this README is counted from those files. The per-run files stay on the laptop; the repository holds the list and the totals counted from them.
 
 The stack is Python, PyTorch, LeRobot 0.6.1 (ACT), NVIDIA Isaac Sim 5.1 (USD, PhysX, RTX), MuJoCo 3.17, FastAPI, OpenCV and CadQuery, on Feetech STS3215 servos.
 
@@ -140,7 +142,7 @@ I also ported the MuJoCo study to Isaac Sim (PhysX). Predict stayed high (97% at
 
 The twin policy got worse on the real robot the longer it trained. After calibration, the 1k-step checkpoint got all 13 static runs logged on this laptop, while 2k, 3k and 4k steps were each tried once and all failed (one-sided Fisher exact test, p ≈ 0.002). The uncalibrated model showed the same shape: 5k and 7.5k got in, 10k and later missed. There are too few runs per checkpoint to call it a curve, but it looked like fitting the renders more closely moved the policy away from the real camera, so I went with the shortest-trained model.
 
-The two real results (40/40 and 39/40) give Fisher p = 1.0. That means no difference was found, not that they're equal; 40 runs each just can't tell them apart.
+The two real results (47/47 and 39/40) give Fisher p = 0.46. That means no difference was found, not that they're equal; this many runs just can't tell them apart.
 
 ## After the hackathon
 
@@ -193,7 +195,7 @@ Notes on getting Isaac Sim running on this laptop (Ubuntu 26.04, driver 580-open
 
 ## Limitations
 
-The real tests used a model moving deck set up aboard a ship, not an actual ship's socket. Twenty runs per condition give a lower bound on the success rate; they don't prove reliability. Socket-motion prediction is validated only in simulation, and the real policy currently just reacts to what it sees. The UR10e scene is a kinematic visualization with no contact physics. And the 5-axis SO-101 can't roll the plug around the pin axis when inserting sideways, so a keyed multi-pin connector would need a 6-axis arm or a mechanical guide.
+The real tests used a model moving deck set up aboard a ship, not an actual ship's socket. Twenty to twenty-seven runs per condition give a lower bound on the success rate; they don't prove reliability. Socket-motion prediction is validated only in simulation, and the real policy currently just reacts to what it sees. The UR10e scene is a kinematic visualization with no contact physics. And the 5-axis SO-101 can't roll the plug around the pin axis when inserting sideways, so a keyed multi-pin connector would need a 6-axis arm or a mechanical guide.
 
 ## Team and how it was built
 

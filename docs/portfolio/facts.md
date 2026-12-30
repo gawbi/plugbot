@@ -10,10 +10,10 @@ Every number in the portfolio (README, web page, PDF, résumé) comes from this 
 | 주장 / Claim | 숫자 / Number | 조건 / Conditions | 상태 | 출처 / Source |
 |---|---|---|---|---|
 | Real-to-Real, 정지 소켓 / static socket | 20/20 (95% CI 84~100%) | ACT `act_real_v4` 80k steps, 사람 원격조종 시범 134개 / 134 human teleop demos | 실물 확인 | `outputs/real_results.json`, `outputs/real_results_chart.png` |
-| Real-to-Real, 흔들림 소켓 / moving socket | 20/20 (84~100%) | 같은 모델, 흔들림 갑판 / same model, servo-driven shaking deck | 실물 확인 | 같음 |
+| Real-to-Real, 흔들림 소켓 / moving socket | 27/27 (88~100%) | 같은 모델, 흔들림 갑판 / same model, servo-driven shaking deck | 실물 확인 | 같음 |
 | Sim-to-Real, 정지 소켓 | 20/20 (84~100%) | ACT `act_twin_v4`: 트윈 렌더로만 학습한 `act_twin_v2`(2만 스텝, 보정 전 렌더)에서 보정 후 렌더로 1천 스텝 추가 학습. 실물 사진 0장 / fine-tuned 1k steps on calibrated twin renders from a 20k-step twin-only model; zero real images | 실물 확인 | 같음 |
 | Sim-to-Real, 흔들림 소켓 | 19/20 (76~99%) | 같은 모델(act_twin_v4 1k, 사용자 확인 2026-11-14) / same model | 실물 확인 | 같음 |
-| 합계 / Totals | R2R 40/40 (91~100%), S2R 39/40 (87~100%) | 두 노트북 합산, 2026-11-09~10 선상 / two laptops combined, aboard ship | 실물 확인 | 같음 |
+| 합계 / Totals | R2R 47/47 (92~100%), S2R 39/40 (87~100%) | R2R은 이 노트북 기록(59회 실행, 판정 47회, 판정 없음 12회), S2R은 두 노트북 합산. 2026-11-09~10 선상 / R2R from this laptop's logs (59 runs, 47 judged), S2R two laptops combined, aboard ship | 실물 확인 | 같음 |
 | 더 학습한 트윈 모델은 실패 / longer sim training failed | v4 1천 정지 13/13(이 노트북) 대 2k, 3k, 4k 각 0/1, Fisher 정확 검정 단측 p ≈ 0.002 | 같은 데이터로 학습만 더 함. 2k~4k 판정은 실행 뒤에 붙임(retro) / same data, more steps | 실물 확인(소수) | `outputs/research/rollout_audit.json` |
 | 보정 전 트윈 모델 / uncalibrated twin (act_twin_v2) | 5천, 7,500 스텝 정지 각 1/1 성공. 1만~2만 스텝은 오른쪽 아래 약 5 mm에 박힘 | 1만~2만은 사용자 현장 관찰, 판정 파일 없음(실행 11회 기록만) | 실물 관찰 | `outputs/research/rollout_audit.json`, 대화 기록 2026-11-10 |
 | 보정과 학습 길이 / calibration vs training length | 최종 모델은 카메라 보정과 짧은 추가 학습(1천)이 함께 바뀜. 실물에서는 **분리 안 됨**. 오프라인 대조(1-2절)에서는 보정 효과가 보임 | 실물 대조 시험 남음 | 미정 | `outputs/research/control_report.json` |
@@ -35,7 +35,7 @@ Every number in the portfolio (README, web page, PDF, résumé) comes from this 
 
 ## 1-1. 실행 기록 감사 / Rollout log audit (2026-11-15)
 `python3 tools/research/audit_logs.py` → `outputs/research/rollout_audit.json`. 이 노트북에 남은 실행 106회만 센다.
-- act_real_v4 080000: 정지 20/20, 흔들림 27/27, 판정 없음 12. 발표 표의 흔들림 20/20은 20회 측정분이다.
+- act_real_v4 080000: 정지 20/20, 흔들림 27/27, 판정 없음 12. 발표 때 표의 흔들림 20/20은 11월 10일 03:56 집계분이고, 그 뒤 04:10~04:17에 9회를 더 돌렸다. 2026-12-31부터 README 표는 이 노트북 기록대로 27/27로 적는다(사용자 결정).
 - act_twin_v4 001000: 정지 13/13(9회는 실행 뒤 판정), 흔들림 13/13. 발표 표 20/20, 19/20은 다른 노트북 기록(정지 7, 흔들림 7, 그중 흔들림 실패 1)을 합친 숫자이고, 그 기록은 이 저장소에 없다(사용자 보고).
 - act_twin_v4 2000, 3000, 4000: 각 정지 1회 실패(실행 뒤 판정).
 - act_twin_v2: 5000, 7500 정지 각 1회 성공. 10000~20000 실행 11회는 판정 없음.
@@ -69,7 +69,7 @@ Every number in the portfolio (README, web page, PDF, résumé) comes from this 
 - 카메라 보정이 Sim-to-Real을 해결했다(단독 원인) → 보정과 짧은 학습이 **함께** 바뀌었다 / calibration and shorter training changed together
 - 예측은 잠잠할 때 기다려서 낫다 → 기다림 조건은 결과를 바꾸지 않았다. 이점은 0.3초 내다보기에서 온다 / gain comes from the forecast, not from waiting
 - 보정이 시험 때 카메라에 맞춰져 있었다 → 보정은 녹화 때 시점 A에 맞췄고, 시험 때는 시점 B였다
-- R2R과 S2R이 같다 → 40/40 대 39/40은 **차이를 찾지 못한 것**(Fisher p = 1.0)이지 같음의 증거가 아니다
+- R2R과 S2R이 같다 → 47/47 대 39/40은 **차이를 찾지 못한 것**(Fisher p = 0.46)이지 같음의 증거가 아니다
 
 ## 3. 타임라인 / Timeline
 | 날짜 / Date | 일 / Event |

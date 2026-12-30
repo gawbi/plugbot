@@ -2,7 +2,7 @@
 
 - MuJoCo 예측 대 따라가기(같은 시드 100개): outputs/compare_predict_follow.json의 짝 비교 개수
 - 트윈 체크포인트: outputs/research/rollout_audit.json(이 노트북 기록)에서 v4 1천 대 2천~4천
-- 실물 R2R 대 S2R: outputs/real_results.json(두 노트북 합산)
+- 실물 R2R 대 S2R: outputs/real_results.json(R2R은 이 노트북 기록, S2R은 두 노트북 합산)
 실행: python3 tools/research/stats.py  →  outputs/research/stats.json
 """
 
@@ -42,7 +42,7 @@ def fisher_exact(a, b, c, d, side="two"):
     return min(1.0, sum(pmf(x) for x in range(lo, hi + 1) if pmf(x) <= p0 * (1 + 1e-9)))
 
 
-out = {"note": "정확 검정. MuJoCo는 시뮬레이션, 트윈 체크포인트는 이 노트북 실물 기록, R2R 대 S2R은 두 노트북 합산 실물 기록."}
+out = {"note": "정확 검정. MuJoCo는 시뮬레이션, 트윈 체크포인트는 이 노트북 실물 기록, R2R 대 S2R은 real_results.json의 실물 기록(R2R은 이 노트북, S2R은 두 노트북 합산)."}
 
 # 1) MuJoCo 짝 비교
 cp = json.loads((ROOT / "outputs/compare_predict_follow.json").read_text())["결과"]

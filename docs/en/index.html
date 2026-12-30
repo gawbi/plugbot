@@ -6,7 +6,7 @@
 <title>PlugBot Gwangbin Kim</title>
 <meta name="description" content="A low-cost robot arm that plugs itself into a moving ship's charging socket. Trained on human demonstrations and on an Isaac Sim digital twin, and tested on the real arm aboard a ferry. Joint 2nd place of 107 teams.">
 <meta property="og:title" content="PlugBot: a robot arm that plugs into a moving ship's socket">
-<meta property="og:description" content="40/40 from human demonstrations, 39/40 from simulator images with no real photos. Excellence Award (joint 2nd place of 107 teams) from the President of Busan Techno Park.">
+<meta property="og:description" content="47/47 from human demonstrations, 39/40 from simulator images with no real photos. Excellence Award (joint 2nd place of 107 teams) from the President of Busan Techno Park.">
 <link rel="alternate" hreflang="ko" href="../">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -67,7 +67,7 @@
 
   <section id="results">
     <h2>Real-robot results</h2>
-    <p class="col">Each dot is one autonomous run. After every run a person pressed a success or failure button. The runs were done aboard on 2026-11-09 and 10 on two laptops, and the numbers combine both.</p>
+    <p class="col">Each dot is one autonomous run. After every run I pressed a success or failure button. The runs were done aboard on 2026-11-09 and 10. The demonstration-trained policy was run 59 times on one laptop and all 47 judged runs plugged in. Of the twin policy's 40 runs, 14 were logged on another laptop.</p>
 
     <div class="ledger">
       <div class="grp">Real-to-Real<small>134 human teleop demos</small></div>
@@ -77,8 +77,8 @@
 
       <div class="sp"></div>
       <div class="cond">Moving deck</div>
-      <div class="dots" data-runs="ok:20" role="img" aria-label="20 of 20 succeeded"></div>
-      <div class="n">20/20<small>84–100%</small></div>
+      <div class="dots" data-runs="ok:27" role="img" aria-label="27 of 27 succeeded"></div>
+      <div class="n">27/27<small>88–100%</small></div>
 
       <div class="gap"></div>
 
@@ -227,12 +227,12 @@
     <p>On 25 real episodes the twin never saw, I measured how much the action changes when the same joint state is paired with the real image versus the re-rendered twin image. In all 14 twin checkpoints the calibrated renders gave the smaller change, and the change grew with training (<a href="https://github.com/gawbi/plugbot/blob/main/outputs/research/offline_eval.png">figure</a>). The model was gradually fitting the renders.</p>
     <p>During the tests aboard, the front camera wasn't where it had been when the demonstrations were recorded (<a href="https://github.com/gawbi/plugbot/blob/main/outputs/research/front_view_shift.png">view comparison</a>). Both policies still got in. Masking inputs one at a time, the twin policy's action moved 17&nbsp;mm when the wrist camera was blanked and 8&nbsp;mm for the front camera, so it was leaning mostly on the wrist camera.</p>
     <p>Last, I measured in simulation what it costs ACT to execute in chunks. The real ACT commits to 3.3 s of actions and doesn't look at the socket again until the chunk is done. On 6&nbsp;cm MuJoCo waves, replanning every step gave 90% for predict and 47% for follow; replanning every 3.3 s dropped them to 35% and 25% (<a href="https://github.com/gawbi/plugbot/blob/main/outputs/research/chunk_study.png">figure</a>).</p>
-    <p>I also reran the statistics. Predict against follow gives McNemar p = 1.3e-10, and the real twin 1k checkpoint against 2k to 4k gives Fisher p = 0.002. Real-to-Real 40/40 against Sim-to-Real 39/40 gives Fisher p = 1.0, which means no difference was found, not that they're equal; 40 runs each can't tell them apart.</p>
+    <p>I also reran the statistics. Predict against follow gives McNemar p = 1.3e-10, and the real twin 1k checkpoint against 2k to 4k gives Fisher p = 0.002. Real-to-Real 47/47 against Sim-to-Real 39/40 gives Fisher p = 0.46, which means no difference was found, not that they're equal; this many runs can't tell them apart.</p>
   </section>
 
   <section id="next" class="col">
     <h2>Limitations and what's next</h2>
-    <p>The real tests used a model moving deck set up aboard a ship, not an actual ship's socket. Twenty runs per condition give a lower bound on the success rate; they don't prove reliability. The UR10e scene is a kinematic visualization with no contact physics. The 5-axis SO-101 can't roll the plug around the pin axis when inserting sideways, so a multi-pin connector would need a 6-axis arm or a mechanical guide.</p>
+    <p>The real tests used a model moving deck set up aboard a ship, not an actual ship's socket. Twenty to twenty-seven runs per condition give a lower bound on the success rate; they don't prove reliability. The UR10e scene is a kinematic visualization with no contact physics. The 5-axis SO-101 can't roll the plug around the pin axis when inserting sideways, so a multi-pin connector would need a 6-axis arm or a mechanical guide.</p>
     <p>Socket-motion prediction is validated only in simulation, and the real policy currently just reacts to what it sees. Next I want to give the real policy that prediction and have it replan more often instead of running each chunk to the end. The camera calibration was done by eye in the end, so it needs a way to close the gap between real and twin images automatically. Once the robot is repaired, the first job is to run the calibration-only control models on the real arm and check the offline result. Why Isaac and MuJoCo disagree is also still open.</p>
   </section>
 

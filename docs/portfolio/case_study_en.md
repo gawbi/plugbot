@@ -15,11 +15,11 @@ After every run a person pressed a success or failure button. The runs were done
 | Training data | Socket | Inserted on its own | 95% CI (Wilson) |
 |---|---|---|---|
 | Real-to-Real: 134 human teleop demos | static | 20 / 20 | 84–100% |
-| Real-to-Real: 134 human teleop demos | moving deck | 20 / 20 | 84–100% |
+| Real-to-Real: 134 human teleop demos | moving deck | 27 / 27 | 88–100% |
 | Sim-to-Real: twin renders only, zero real images | static | 20 / 20 | 84–100% |
 | Sim-to-Real: twin renders only, zero real images | moving deck | 19 / 20 | 76–99% |
 
-Twenty out of twenty only lets you say the success rate is at least 84%, so every rate comes with one. The models are `act_real_v4` (80k steps) and `act_twin_v4`. The twin model was trained for 20k steps on uncalibrated renders, then for 1k more on images re-rendered with calibrated cameras. Raw data: [real_results.json](https://github.com/gawbi/plugbot/blob/main/outputs/real_results.json).
+Twenty out of twenty only lets you say the success rate is at least 84%, so every rate comes with one. The demonstration-trained policy was run 59 times on one laptop, and all 47 judged runs (20 static, 27 moving) plugged in; the other 12 were never marked. Of the twin policy's 40 runs, 14 were logged on another laptop. The models are `act_real_v4` (80k steps) and `act_twin_v4`. The twin model was trained for 20k steps on uncalibrated renders, then for 1k more on images re-rendered with calibrated cameras. Raw data: [real_results.json](https://github.com/gawbi/plugbot/blob/main/outputs/real_results.json).
 
 ### Simulation: when to plug in
 
@@ -133,11 +133,11 @@ During the tests aboard, the front camera wasn't where it had been when the demo
 
 Last, I measured in simulation what it costs ACT to execute in chunks. The real ACT commits to 3.3 s of actions and doesn't look at the socket again until the chunk is done. On 6 cm MuJoCo waves, replanning every step gave 90% for predict and 47% for follow; replanning every 3.3 s dropped them to 35% and 25% ([figure](https://github.com/gawbi/plugbot/blob/main/outputs/research/chunk_study.png)).
 
-I also reran the statistics. Predict against follow gives McNemar p = 1.3e-10, and the real twin 1k checkpoint against 2k to 4k gives Fisher p = 0.002. Real-to-Real 40/40 against Sim-to-Real 39/40 gives Fisher p = 1.0, which means no difference was found, not that they're equal; 40 runs each can't tell them apart.
+I also reran the statistics. Predict against follow gives McNemar p = 1.3e-10, and the real twin 1k checkpoint against 2k to 4k gives Fisher p = 0.002. Real-to-Real 47/47 against Sim-to-Real 39/40 gives Fisher p = 0.46, which means no difference was found, not that they're equal; this many runs can't tell them apart.
 
 ## Limitations and what's next
 
-The real tests used a model moving deck set up aboard a ship, not an actual ship's socket. Twenty runs per condition give a lower bound on the success rate; they don't prove reliability. The UR10e scene is a kinematic visualization with no contact physics. The 5-axis SO-101 can't roll the plug around the pin axis when inserting sideways, so a multi-pin connector would need a 6-axis arm or a mechanical guide.
+The real tests used a model moving deck set up aboard a ship, not an actual ship's socket. Twenty to twenty-seven runs per condition give a lower bound on the success rate; they don't prove reliability. The UR10e scene is a kinematic visualization with no contact physics. The 5-axis SO-101 can't roll the plug around the pin axis when inserting sideways, so a multi-pin connector would need a 6-axis arm or a mechanical guide.
 
 Socket-motion prediction is validated only in simulation, and the real policy currently just reacts to what it sees. Next I want to give the real policy that prediction and have it replan more often instead of running each chunk to the end. The camera calibration was done by eye in the end, so it needs a way to close the gap between real and twin images automatically. Once the robot is repaired, the first job is to run the calibration-only control models on the real arm and check the offline result. Why Isaac and MuJoCo disagree is also still open.
 

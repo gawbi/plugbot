@@ -1,5 +1,10 @@
 {
- "source": "two laptops combined, human-judged per run, aboard ship 2026-11-10 (commit 482c132 chart)",
+ "source": "human-judged per run by the author (no blinding), aboard ship 2026-11-09~10. real_to_real: judged runs on one laptop per outputs/research/rollout_audit.json (59 runs executed, 47 judged, 12 left unjudged). sim_to_real: two laptops combined (26 runs on this laptop + 14 on another whose per-run records are not in this repo). The contest-time tally (commit 482c132, 2026-11-10 03:56) had 20 per cell; 9 more moving-deck runs of the real policy followed at 04:10~04:17.",
+ "real_to_real_runs": {
+  "executed": 59,
+  "judged": 47,
+  "unjudged": 12
+ },
  "results": [
   {
    "pipeline": "real_to_real",
@@ -15,10 +20,10 @@
   {
    "pipeline": "real_to_real",
    "socket": "moving",
-   "ok": 20,
-   "n": 20,
+   "ok": 27,
+   "n": 27,
    "wilson95_pct": [
-    83.9,
+    87.5,
     100
    ],
    "model": "act_real_v4/080000"

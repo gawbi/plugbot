@@ -155,8 +155,8 @@ def pipeline(t):
     RX, RY = 645, 420
     d.el.append(f'<rect x="{RX}" y="{RY}" width="590" height="132" rx="10" fill="{t["box"]}" stroke="{t["ink"]}" stroke-width="1.4"/>')
     d.arrow([(EX + 85, 396), (EX + 85, RY)])
-    d.text(RX + 18, RY + 28, "REAL ROBOT, 20 TRIALS EACH, WILSON 95% CI", 12, "muted", weight=700)
-    for i, (name, a, b, col) in enumerate([("Real-to-Real", "20/20  (84-100%)", "20/20  (84-100%)", "ink"),
+    d.text(RX + 18, RY + 28, "REAL ROBOT, JUDGED RUNS, WILSON 95% CI", 12, "muted", weight=700)
+    for i, (name, a, b, col) in enumerate([("Real-to-Real", "20/20  (84-100%)", "27/27  (88-100%)", "ink"),
                                            ("Sim-to-Real", "20/20  (84-100%)", "19/20  (76-99%)", "acc")]):
         y = RY + 64 + i * 34
         d.text(RX + 18, y, name, 15, col, weight=700)
@@ -171,7 +171,7 @@ def pipeline(t):
     d.arrow([(C[1] + W, 479), (C[2], 479)])
     d.text(C[0], 540, "Not trained, not real hardware: the same demonstrations", 12)
     d.text(C[0], 558, "can drive a full-size industrial arm.", 12)
-    d.text(C[0], 610, "Dashed = simulation step. Purple = Sim-to-Real path. Numbers: two laptops combined, human-judged, aboard ship, 2026-11-10.", 12)
+    d.text(C[0], 610, "Dashed = simulation step. Purple = Sim-to-Real path. Numbers: human-judged aboard ship, 2026-11-09 and 10.", 12)
     return d
 
 

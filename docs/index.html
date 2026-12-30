@@ -6,7 +6,7 @@
 <title>PlugBot 김광빈</title>
 <meta name="description" content="흔들리는 배의 충전 소켓에 혼자 꽂는 저가형 로봇팔. 사람 시범과 Isaac Sim 디지털 트윈으로 학습시켜 배 위에서 실물로 시험했습니다. 2026 동남권 멀티도메인 모빌리티 비즈니스 해커톤 본선 공동 2위.">
 <meta property="og:title" content="PlugBot: 흔들리는 배의 충전 소켓에 혼자 꽂는 로봇팔">
-<meta property="og:description" content="사람 시범으로 배운 정책 40/40, 실물 사진 없이 시뮬레이터 화면으로만 배운 정책 39/40. 본선 우수상(공동 2위), 부산테크노파크원장상(107팀).">
+<meta property="og:description" content="사람 시범으로 배운 정책 47/47, 실물 사진 없이 시뮬레이터 화면으로만 배운 정책 39/40. 본선 우수상(공동 2위), 부산테크노파크원장상(107팀).">
 <link rel="alternate" hreflang="en" href="en/">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -67,7 +67,7 @@
 
   <section id="results">
     <h2>실물 결과</h2>
-    <p class="col">점 하나가 자율 실행 한 번입니다. 실행이 끝날 때마다 사람이 버튼을 눌러 성공과 실패를 판정했고, 2026-11-09~10 배 위에서 노트북 두 대로 시험한 결과를 합쳤습니다.</p>
+    <p class="col">점 하나가 자율 실행 한 번입니다. 실행이 끝날 때마다 제가 버튼을 눌러 성공과 실패를 판정했고, 2026-11-09~10 배 위에서 시험했습니다. 사람 시범 정책은 한 노트북에서 59번 실행했고 판정을 남긴 47번을 모두 꽂았습니다. 트윈 정책 40번 가운데 14번은 다른 노트북 기록입니다.</p>
 
     <div class="ledger">
       <div class="grp">Real-to-Real<small>사람 원격조종 시범 134개</small></div>
@@ -77,8 +77,8 @@
 
       <div class="sp"></div>
       <div class="cond">흔들림 갑판</div>
-      <div class="dots" data-runs="ok:20" role="img" aria-label="20번 중 20번 성공"></div>
-      <div class="n">20/20<small>84~100%</small></div>
+      <div class="dots" data-runs="ok:27" role="img" aria-label="27번 중 27번 성공"></div>
+      <div class="n">27/27<small>88~100%</small></div>
 
       <div class="gap"></div>
 
@@ -227,12 +227,12 @@
     <p>트윈이 한 번도 본 적 없는 실물 에피소드 25개에서는, 같은 관절 상태에 실물 화면을 넣을 때와 다시 그린 트윈 화면을 넣을 때 동작이 얼마나 달라지는지 쟀습니다. 트윈 체크포인트 14개 모두에서 보정 후 카메라 쪽 차이가 더 작았고, 오래 학습할수록 그 차이가 커졌습니다(<a href="https://github.com/gawbi/plugbot/blob/main/outputs/research/offline_eval.png">그림</a>). 모델이 렌더 화면에 점점 맞춰지고 있었다는 얘기입니다.</p>
     <p>배 위에서 시험할 때 앞 카메라는 시범을 녹화할 때와 다른 자리에 있었습니다(<a href="https://github.com/gawbi/plugbot/blob/main/outputs/research/front_view_shift.png">시점 비교</a>). 그래도 두 정책 모두 꽂았습니다. 입력을 하나씩 가려 보니 트윈 정책은 손목 카메라를 가리면 동작이 17&nbsp;mm, 앞 카메라를 가리면 8&nbsp;mm 바뀌어서, 손목 카메라에 더 기대고 있었습니다.</p>
     <p>마지막으로 ACT가 동작을 묶음으로 실행하는 비용을 시뮬레이션으로 쟀습니다. 실물 ACT는 3.3초 분량의 동작을 한 번 정하면 그동안 소켓을 다시 보지 않습니다. MuJoCo 6&nbsp;cm 파도에서 매 스텝 다시 계획하면 예측 90%, 따라가기 47%였는데, 3.3초마다 다시 계획하게 하자 각각 35%, 25%로 떨어졌습니다(<a href="https://github.com/gawbi/plugbot/blob/main/outputs/research/chunk_study.png">그림</a>).</p>
-    <p>통계도 다시 확인했습니다. 예측 대 따라가기는 McNemar 검정 p = 1.3e-10, 실물 트윈 1천 스텝 대 2천~4천 스텝은 Fisher 검정 p = 0.002였습니다. Real-to-Real 40/40과 Sim-to-Real 39/40은 Fisher p = 1.0으로 차이를 찾지 못했는데, 둘이 같다는 뜻이 아니라 40번씩으로는 구분이 안 된다는 뜻입니다.</p>
+    <p>통계도 다시 확인했습니다. 예측 대 따라가기는 McNemar 검정 p = 1.3e-10, 실물 트윈 1천 스텝 대 2천~4천 스텝은 Fisher 검정 p = 0.002였습니다. Real-to-Real 47/47과 Sim-to-Real 39/40은 Fisher p = 0.46으로 차이를 찾지 못했는데, 둘이 같다는 뜻이 아니라 이 횟수로는 구분이 안 된다는 뜻입니다.</p>
   </section>
 
   <section id="next" class="col">
     <h2>한계와 다음에 할 것</h2>
-    <p>실물 시험은 배 위에 올린 모형 흔들림 갑판에서 했고, 실제 선박 소켓은 아닙니다. 조건마다 20회라 성공률의 아래쪽 한계를 보여 줄 뿐 신뢰성을 증명하지는 못합니다. UR10e 장면은 접촉 물리 없는 운동학 시각화입니다. 5축인 SO-101은 옆으로 꽂을 때 플러그를 핀 축 둘레로 돌릴 수 없어서, 핀이 여러 개인 커넥터라면 6축 팔이나 기구 가이드가 필요합니다.</p>
+    <p>실물 시험은 배 위에 올린 모형 흔들림 갑판에서 했고, 실제 선박 소켓은 아닙니다. 조건마다 20~27회라 성공률의 아래쪽 한계를 보여 줄 뿐 신뢰성을 증명하지는 못합니다. UR10e 장면은 접촉 물리 없는 운동학 시각화입니다. 5축인 SO-101은 옆으로 꽂을 때 플러그를 핀 축 둘레로 돌릴 수 없어서, 핀이 여러 개인 커넥터라면 6축 팔이나 기구 가이드가 필요합니다.</p>
     <p>소켓 움직임 예측은 시뮬레이션에서만 검증했고, 실물 정책은 지금은 화면을 보고 반응만 합니다. 다음에는 실물 정책에 예측을 붙이고, 묶음을 끝까지 실행하는 대신 더 자주 다시 계획하게 해 보려고 합니다. 카메라 보정도 결국 눈으로 했기 때문에 실물과 트윈 화면의 차이를 자동으로 줄이는 방법이 필요합니다. 로봇을 고치면 보정만 다른 대조 모델을 실물로 돌려 대회 뒤 오프라인 결과를 확인하는 것이 먼저입니다. Isaac과 MuJoCo의 결과가 왜 다른지도 아직 풀지 못했습니다.</p>
   </section>
 
