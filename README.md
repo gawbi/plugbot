@@ -8,6 +8,8 @@
 
 만든 사람 **김광빈** (Land2Sea 팀장, 이 저장소의 소프트웨어 전체를 맡음)
 
+요약 영상(72초): https://youtu.be/O8kFiWqt6co
+
 [![Award](https://img.shields.io/badge/%ED%95%B4%EC%BB%A4%ED%86%A4-%EB%B3%B8%EC%84%A0_%EA%B3%B5%EB%8F%99_2%EC%9C%84-c9a227)](#수상)
 [![Prize](https://img.shields.io/badge/%EB%B6%80%EC%82%B0%ED%85%8C%ED%81%AC%EB%85%B8%ED%8C%8C%ED%81%AC%EC%9B%90%EC%9E%A5%EC%83%81-%EC%9A%B0%EC%88%98%EC%83%81-c9a227)](#수상)
 <br>
