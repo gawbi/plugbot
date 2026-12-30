@@ -19,7 +19,7 @@ After every run a person pressed a success or failure button. The runs were done
 | Sim-to-Real: twin renders only, zero real images | static | 20 / 20 | 84–100% |
 | Sim-to-Real: twin renders only, zero real images | moving deck | 19 / 20 | 76–99% |
 
-Twenty out of twenty only lets you say the success rate is at least 84%, so every rate comes with one. The demonstration-trained policy was run 59 times on one laptop, and all 47 judged runs (20 static, 27 moving) plugged in; the other 12 were never marked. Of the twin policy's 40 runs, 14 were logged on another laptop. The models are `act_real_v4` (80k steps) and `act_twin_v4`. The twin model was trained for 20k steps on uncalibrated renders, then for 1k more on images re-rendered with calibrated cameras. Raw data: [real_results.json](https://github.com/gawbi/plugbot/blob/main/outputs/real_results.json).
+Twenty out of twenty only lets you say the success rate is at least 84%, so every rate comes with one. One laptop holds 59 run records for the demonstration-trained policy, and all 47 judged runs (20 static, 27 moving) plugged in. The other 12 have no judgment and are not counted (7 stopped right after starting, 5 ran to the end unmarked). Of the twin policy's 40 runs, 14 were logged on another laptop. The models are `act_real_v4` (80k steps) and `act_twin_v4`. The twin model was trained for 20k steps on uncalibrated renders, then for 1k more on images re-rendered with calibrated cameras. Raw data: [real_results.json](https://github.com/gawbi/plugbot/blob/main/outputs/real_results.json).
 
 ### Simulation: when to plug in
 
