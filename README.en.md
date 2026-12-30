@@ -8,6 +8,8 @@ Excellence Award (joint 2nd place of 107 teams), presented by the President of B
 
 By **Gwangbin Kim** (team lead of Land2Sea; wrote all the software in this repository)
 
+Summary video (72 s): https://youtu.be/O8kFiWqt6co
+
 [![Award](https://img.shields.io/badge/Hackathon-Joint_2nd_of_107-c9a227)](#award)
 [![Prize](https://img.shields.io/badge/Busan_Techno_Park-Excellence_Award-c9a227)](#award)
 <br>
