@@ -1,4 +1,4 @@
-# 실물 키트 문제 해결 기록 (우분투 GPU 노트북, 2026-11-02 ~)
+# 실물 키트 문제 해결 기록 (우분투 GPU 노트북, 2026-11-02 \~)
 
 실물 SO-101, 카메라, 그리퍼 덮개, 녹화 화면을 다루며 실제로 겪은 문제와 해결. 그림은 `docs/troubleshooting/`.
 짧은 표는 `act/README.md`의 '문제 해결'에도 있다. 새 문제가 생기면 여기에 증상, 원인, 해결, 그림을 이어 쓴다.
@@ -23,7 +23,7 @@
 ```
 RuntimeError: Failed to write 'Torque_Enable' on id_=6 with '0' after 6 tries. [RxPacketError] Overload error!
 ```
-- 원인: 그리퍼 덮개를 문 턱은 그리퍼 값 약 8(0~100 눈금, 0 = 완전히 닫힘)에서 칸막이에 닿는다.
+- 원인: 그리퍼 덮개를 문 턱은 그리퍼 값 약 8(0\~100 눈금, 0 = 완전히 닫힘)에서 칸막이에 닿는다.
   리더 손잡이를 닫으면 팔로워가 0까지 닫으려고 계속 눌러 과부하 보호가 걸렸다(LeRobot은 그리퍼 힘을 50%, 오래 누르면 25%로 제한).
 - 해결: 리더 그리퍼 값을 **하한 6 아래로 내려가지 않게** 자른다(`act/record_preview.py`, `GRIP_MIN=6`).
   기록되는 행동과 보내는 명령이 같고, 칸막이는 살짝만 누른다. 로봇이 혼자 실행할 때(rollout)도 같은 하한을 쓴다.
@@ -42,20 +42,20 @@ RuntimeError: Failed to write 'Torque_Enable' on id_=6 with '0' after 6 tries. [
 | 처음(은색 벽, 소켓 없음) | 소켓이 화면 밖 | 고정한 자리 |
 |---|---|---|
 | ![](troubleshooting/01_side_silver_wall.jpg) | ![](troubleshooting/02_side_socket_out.jpg) | ![](troubleshooting/03_side_fixed.jpg) |
-- 해결: 30~40 cm 떨어뜨리고 위로 들어 소켓 전체가 왼쪽 위 1/3에 들어오게. 배경에 검은 천. 기준 사진 `outputs/camera_ref/side_ref_20261105.png`.
+- 해결: 30\~40 cm 떨어뜨리고 위로 들어 소켓 전체가 왼쪽 위 1/3에 들어오게. 배경에 검은 천. 기준 사진 `outputs/camera_ref/side_ref_20261105.png`.
 
 ### 6. 손목 카메라에 엔드이펙터가 안 보임 [2026-11-03]
 | 원통만 집었을 때(아래 끝에 보라색만 조금) | 덮개를 끼운 뒤(결합 링이 아래 1/3) |
 |---|---|
 | ![](troubleshooting/04_wrist_no_tool.jpg) | ![](troubleshooting/05_wrist_with_cover.png) |
 - 원인: 키트의 손목 카메라 받침이 위로 젖혀져 있어 턱 끝이 화면 바로 아래에 걸린다.
-- 해결: 원통을 턱 끝보다 52~58 mm 앞으로 빼는 그리퍼 덮개(`cad/make_gripper_cover.py`). ACT가 접점과 소켓을 한 화면에서 본다.
+- 해결: 원통을 턱 끝보다 52\~58 mm 앞으로 빼는 그리퍼 덮개(`cad/make_gripper_cover.py`). ACT가 접점과 소켓을 한 화면에서 본다.
 
 ### 7. 손목 카메라가 너무 밝음, 수동 노출은 검은 화면 [2026-11-03]
 | 수동 노출 60(거의 검정) | 자동 노출 |
 |---|---|
 | ![](troubleshooting/06_wrist_manual_exposure_black.jpg) | ![](troubleshooting/07_wrist_auto_exposure.jpg) |
-- OpenCV로 `CAP_PROP_AUTO_EXPOSURE=1`, `EXPOSURE` 30~250을 줘도 평균 밝기 1~3(거의 검정). 이 카메라의 수동 노출 단위를 아직 못 맞췄다(v4l-utils 미설치).
+- OpenCV로 `CAP_PROP_AUTO_EXPOSURE=1`, `EXPOSURE` 30\~250을 줘도 평균 밝기 1\~3(거의 검정). 이 카메라의 수동 노출 단위를 아직 못 맞췄다(v4l-utils 미설치).
 - 지금: 자동 노출 그대로. 소켓 가운데가 하얗게 날아가면 조명을 소켓에서 비켜 둔다. 녹화와 실행 때 조명을 같게.
 
 ### 8. 녹화 시작하면 `Failed to open OpenCVCamera(... C270 ...)` [2026-11-05]
@@ -67,7 +67,7 @@ RuntimeError: Failed to write 'Torque_Enable' on id_=6 with '0' after 6 tries. [
 ### 15. 녹화 중 손목 카메라가 잠깐 멈춘 것처럼 보임 [2026-11-05, 확인 중]
 ![](troubleshooting/10_wrist_live_during_reset.jpg)
 - 18:01 확인 때는 손목 영상이 계속 바뀌고 있었다(1.5초 간격 두 장의 차이 있음, 정리 시간이라 바닥을 봄). 4개 저장된 상태.
-- 의심: 카메라 두 대가 같은 USB 허브(Genesys, 버스 5)에 있고, 그 허브의 C270이 17:53~17:57 사이 4번 재연결됐다(`usb 5-1.1: reset`).
+- 의심: 카메라 두 대가 같은 USB 허브(Genesys, 버스 5)에 있고, 그 허브의 C270이 17:53\~17:57 사이 4번 재연결됐다(`usb 5-1.1: reset`).
 - 권장: 카메라를 허브 대신 노트북 본체 포트에 하나씩 직접. 녹화 뒤 `bash act/view.sh static <번호>`로 영상이 끊긴 에피소드가 있는지 본다.
 
 ### 16. 녹화가 끝난 뒤 녹화 화면의 손목 카메라 칸이 검게 멈춤 [2026-11-05]
@@ -86,10 +86,10 @@ RuntimeError: Failed to write 'Torque_Enable' on id_=6 with '0' after 6 tries. [
 ### 18. 옆면 카메라가 밀림(왼쪽 보충 녹화 중) [2026-11-06]
 ![](troubleshooting/11_side_cam_drift.jpg)
 - 위 줄 왼쪽부터 0번, 30번, 53번 에피소드 첫 장면, 지금 화면(옆면). 아래 줄은 손목.
-- 에피소드마다 0번과 비교한 화면 이동(윤곽선 위상 상관): 0~45번은 4 px 안. 46~51번 약 (-12, +10) px, 52~53번 약 +52 px. 지금도 +52 px.
-  (39, 41~43번 큰 값은 조명을 바꾼 장면이라 계산이 틀린 것)
+- 에피소드마다 0번과 비교한 화면 이동(윤곽선 위상 상관): 0\~45번은 4 px 안. 46\~51번 약 (-12, +10) px, 52\~53번 약 +52 px. 지금도 +52 px.
+  (39, 41\~43번 큰 값은 조명을 바꾼 장면이라 계산이 틀린 것)
 - 원인: C270을 3M 양면테이프로 아크릴판에 붙였지만, 카메라 머리(관절)가 돌아갈 수 있다.
-- 영향: 학습 데이터 대부분(0~51번)과 다른 시점으로 시험하면 정책이 엉뚱하게 갈 수 있다. act_real_v2 학습 데이터에는 52~53번이 이미 들어갔다.
+- 영향: 학습 데이터 대부분(0\~51번)과 다른 시점으로 시험하면 정책이 엉뚱하게 갈 수 있다. act_real_v2 학습 데이터에는 52\~53번이 이미 들어갔다.
 - 해결: 녹화 화면의 '학습 때 화면 겹쳐 보기'(20번 에피소드 첫 장면을 반투명으로 겹침)로 맞춘 뒤 머리 관절을 고정한다.
 
 ### 19. 녹화 시작하자 `Failed to open OpenCVCamera(... C270 ...)` (미리보기가 주인 없이 남음) [2026-11-06]

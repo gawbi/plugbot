@@ -9,23 +9,23 @@ Every number in the portfolio (README, web page, PDF, résumé) comes from this 
 
 | 주장 / Claim | 숫자 / Number | 조건 / Conditions | 상태 | 출처 / Source |
 |---|---|---|---|---|
-| Real-to-Real, 정지 소켓 / static socket | 20/20 (95% CI 84~100%) | ACT `act_real_v4` 80k steps, 사람 원격조종 시범 134개 / 134 human teleop demos | 실물 확인 | `outputs/real_results.json`, `outputs/real_results_chart.png` |
-| Real-to-Real, 흔들림 소켓 / moving socket | 27/27 (88~100%) | 같은 모델, 흔들림 갑판 / same model, servo-driven shaking deck | 실물 확인 | 같음 |
-| Sim-to-Real, 정지 소켓 | 20/20 (84~100%) | ACT `act_twin_v4`: 트윈 렌더로만 학습한 `act_twin_v2`(2만 스텝, 보정 전 렌더)에서 보정 후 렌더로 1천 스텝 추가 학습. 실물 사진 0장 / fine-tuned 1k steps on calibrated twin renders from a 20k-step twin-only model; zero real images | 실물 확인 | 같음 |
-| Sim-to-Real, 흔들림 소켓 | 19/20 (76~99%) | 같은 모델(act_twin_v4 1k, 2026-11-14 직접 확인) / same model | 실물 확인 | 같음 |
-| 합계 / Totals | R2R 47/47 (92~100%), S2R 39/40 (87~100%) | R2R은 이 노트북 기록(실행 기록 59개, 판정 47회, 판정 없음 12개 가운데 7개는 저장 화면 2장 이하, 5개는 끝까지 실행), S2R은 두 노트북 합산. 2026-11-09~10 선상 / R2R from this laptop's logs (59 run records, 47 judged; of the 12 unjudged, 7 hold two frames or fewer and 5 are full-length), S2R two laptops combined, aboard ship | 실물 확인 | 같음 |
-| 더 학습한 트윈 모델은 실패 / longer sim training failed | v4 1천 정지 13/13(이 노트북) 대 2k, 3k, 4k 각 0/1, Fisher 정확 검정 단측 p ≈ 0.002 | 같은 데이터로 학습만 더 함. 2k~4k 판정은 실행 뒤에 붙임(retro) / same data, more steps | 실물 확인(소수) | `outputs/research/rollout_audit.json` |
-| 보정 전 트윈 모델 / uncalibrated twin (act_twin_v2) | 5천, 7,500 스텝 정지 각 1/1 성공. 1만~2만 스텝은 오른쪽 아래 약 5 mm에 박힘 | 1만~2만은 사용자 현장 관찰, 판정 파일 없음(실행 11회 기록만) | 실물 관찰 | `outputs/research/rollout_audit.json`, 대화 기록 2026-11-10 |
+| Real-to-Real, 정지 소켓 / static socket | 20/20 (95% CI 84\~100%) | ACT `act_real_v4` 80k steps, 사람 원격조종 시범 134개 / 134 human teleop demos | 실물 확인 | `outputs/real_results.json`, `outputs/real_results_chart.png` |
+| Real-to-Real, 흔들림 소켓 / moving socket | 27/27 (88\~100%) | 같은 모델, 흔들림 갑판 / same model, servo-driven shaking deck | 실물 확인 | 같음 |
+| Sim-to-Real, 정지 소켓 | 20/20 (84\~100%) | ACT `act_twin_v4`: 트윈 렌더로만 학습한 `act_twin_v2`(2만 스텝, 보정 전 렌더)에서 보정 후 렌더로 1천 스텝 추가 학습. 실물 사진 0장 / fine-tuned 1k steps on calibrated twin renders from a 20k-step twin-only model; zero real images | 실물 확인 | 같음 |
+| Sim-to-Real, 흔들림 소켓 | 19/20 (76\~99%) | 같은 모델(act_twin_v4 1k, 2026-11-14 직접 확인) / same model | 실물 확인 | 같음 |
+| 합계 / Totals | R2R 47/47 (92\~100%), S2R 39/40 (87\~100%) | R2R은 이 노트북 기록(실행 기록 59개, 판정 47회, 판정 없음 12개 가운데 7개는 저장 화면 2장 이하, 5개는 끝까지 실행), S2R은 두 노트북 합산. 2026-11-09\~10 선상 / R2R from this laptop's logs (59 run records, 47 judged; of the 12 unjudged, 7 hold two frames or fewer and 5 are full-length), S2R two laptops combined, aboard ship | 실물 확인 | 같음 |
+| 더 학습한 트윈 모델은 실패 / longer sim training failed | v4 1천 정지 13/13(이 노트북) 대 2k, 3k, 4k 각 0/1, Fisher 정확 검정 단측 p ≈ 0.002 | 같은 데이터로 학습만 더 함. 2k\~4k 판정은 실행 뒤에 붙임(retro) / same data, more steps | 실물 확인(소수) | `outputs/research/rollout_audit.json` |
+| 보정 전 트윈 모델 / uncalibrated twin (act_twin_v2) | 5천, 7,500 스텝 정지 각 1/1 성공. 1만\~2만 스텝은 오른쪽 아래 약 5 mm에 박힘 | 1만\~2만은 사용자 현장 관찰, 판정 파일 없음(실행 11회 기록만) | 실물 관찰 | `outputs/research/rollout_audit.json`, 대화 기록 2026-11-10 |
 | 보정과 학습 길이 / calibration vs training length | 최종 모델은 카메라 보정과 짧은 추가 학습(1천)이 함께 바뀜. 실물에서는 **분리 안 됨**. 오프라인 대조(1-2절)에서는 보정 효과가 보임 | 실물 대조 시험 남음 | 미정 | `outputs/research/control_report.json` |
-| 예측 대 따라가기 / predict vs follow, 파고 6 cm | 예측 88% (80~93), 따라가기 46% (37~56), 정지 25% (18~34) | MuJoCo, 같은 시드 1000~1099, 100회 / paired seeds, 100 trials | 시뮬레이션 | `outputs/compare_predict_follow.json` |
+| 예측 대 따라가기 / predict vs follow, 파고 6 cm | 예측 88% (80\~93), 따라가기 46% (37\~56), 정지 25% (18\~34) | MuJoCo, 같은 시드 1000\~1099, 100회 / paired seeds, 100 trials | 시뮬레이션 | `outputs/compare_predict_follow.json` |
 | 짝 비교 / paired outcome, 6 cm | 예측만 성공 45, 따라가기만 성공 3 | 같은 파도 / same wave | 시뮬레이션 | 같음 |
 | 다른 파고 / other wave heights | 4 cm: 99 / 87 / 76%, 8 cm: 60 / 24 / 12% (예측/따라가기/정지) | 같음 | 시뮬레이션 | 같음 |
 | 소켓을 치는 힘 / contact force p95, 6 cm | 따라가기 약 311 N, 예측 약 37 N | 강체 접촉 모델, 비교로만 / rigid contact model, relative only | 시뮬레이션 | 같음 |
-| 첫 실험(30회) 재현 / earlier 30-trial run | 6 cm: 예측 87%, 따라가기 50%, 정지 20% | 시드 0~29 | 시뮬레이션 | `outputs/experiment_side.json` |
+| 첫 실험(30회) 재현 / earlier 30-trial run | 6 cm: 예측 87%, 따라가기 50%, 정지 20% | 시드 0\~29 | 시뮬레이션 | `outputs/experiment_side.json` |
 | 물리 엔진 갭 / physics-engine gap | Isaac 6 cm: 따라가기 100%, 예측 97%, 정지 63% (충돌을 실패로 셈) | Isaac Sim 5.1 PhysX, 같은 제어 코드, 30회 | 시뮬레이션 | `outputs/ISAAC_RESULTS.md` |
 | 갭 원인 / gap cause | 서보 모델은 원인 아님, 원인 미확인 / not the servo model; root cause not identified | Isaac 드라이브를 MuJoCo 값으로 바꿔도 따라가기 100% | 시뮬레이션 | `outputs/ISAAC_RESULTS.md` |
-| 실물 조건 흔들기 / robustness sweep | 예측은 지연 0.05~0.2 s, 잡음, 보정 오차, 강성 변화에서 대체로 90% 이상 | MuJoCo, 파고 4 cm, 30회 | 시뮬레이션 | `outputs/sim2real_robustness.json` |
-| Isaac 시범으로 학습한 ACT / ACT trained on Isaac demos | Isaac 안에서 20/20 (0~6 cm) | 분포 안 평가, 실물 근거 아님 / in-distribution only | 시뮬레이션 | `outputs/ISAAC_RESULTS.md` |
+| 실물 조건 흔들기 / robustness sweep | 예측은 지연 0.05\~0.2 s, 잡음, 보정 오차, 강성 변화에서 대체로 90% 이상 | MuJoCo, 파고 4 cm, 30회 | 시뮬레이션 | `outputs/sim2real_robustness.json` |
+| Isaac 시범으로 학습한 ACT / ACT trained on Isaac demos | Isaac 안에서 20/20 (0\~6 cm) | 분포 안 평가, 실물 근거 아님 / in-distribution only | 시뮬레이션 | `outputs/ISAAC_RESULTS.md` |
 | 이종 원격조종 / heterogeneous teleop | SO-101 리더 팔 → Isaac 안의 UR10e(실제 크기) 실시간 조종, 부두 소켓 꽂기 | 5배 확대 + Lula IK, 팀원 노트북(Isaac 6.2) | 시각화(시뮬레이션) | `isaac/scaleup/README.md`, branch `teleop-laptop2` |
 | ACT 설정 / ACT config | chunk 100, n_action_steps 100(30 Hz에서 3.3 s 묶음을 끝까지 실행한 뒤 다시 예측), 시간 앙상블 없음, ResNet18, dim 512, 인코더 4층, 디코더 1층, CVAE kl 10, 배치 8, lr 1e-5 / 3.3 s chunks executed open-loop, no temporal ensembling | act_real_v4 080000과 act_twin_v4 001000 같음. 최종 측정 실행은 다시 계획 옵션 없이 기본값 | 사실 | `~/act_runs/*/pretrained_model/config.json`, `data/rollouts/*/meta.json` |
 | 문제 근거 / problem evidence | 부산 신항 육상전원 첫해 신청 19척 중 9척 연결 실패 / 9 of 19 ships failed to connect in the first year | 대부분 부두 혼잡으로 전원 설비 자리에 정확히 대지 못함, 비 오면 고압 케이블 연결 불가 / mostly could not berth exactly at the outlet; high-voltage cable not connected in rain | 사실(기사) | [파이낸스투데이 2020-08-05](https://www.fntoday.co.kr/news/articleView.html?idxno=227118) |
@@ -35,24 +35,24 @@ Every number in the portfolio (README, web page, PDF, résumé) comes from this 
 
 ## 1-1. 실행 기록 감사 / Rollout log audit (2026-11-15)
 `python3 tools/research/audit_logs.py` → `outputs/research/rollout_audit.json`. 이 노트북에 남은 실행 106회만 센다.
-- act_real_v4 080000: 정지 20/20, 흔들림 27/27, 판정 없음 12. 발표 때 표의 흔들림 20/20은 11월 10일 03:56 집계분이고, 그 뒤 04:10~04:17에 9회를 더 돌렸다. 2026-12-31부터 README 표는 이 노트북 기록대로 27/27로 적는다(사용자 결정).
+- act_real_v4 080000: 정지 20/20, 흔들림 27/27, 판정 없음 12. 발표 때 표의 흔들림 20/20은 11월 10일 03:56 집계분이고, 그 뒤 04:10\~04:17에 9회를 더 돌렸다. 2026-12-31부터 README 표는 이 노트북 기록대로 27/27로 적는다(사용자 결정).
 - act_twin_v4 001000: 정지 13/13(9회는 실행 뒤 판정), 흔들림 13/13. 발표 표 20/20, 19/20은 다른 노트북 기록(정지 7, 흔들림 7, 그중 흔들림 실패 1)을 합친 숫자이고, 그 기록은 이 저장소에 없다(사용자 보고).
 - act_twin_v4 2000, 3000, 4000: 각 정지 1회 실패(실행 뒤 판정).
-- act_twin_v2: 5000, 7500 정지 각 1회 성공. 10000~20000 실행 11회는 판정 없음.
+- act_twin_v2: 5000, 7500 정지 각 1회 성공. 10000\~20000 실행 11회는 판정 없음.
 - act_twin_v1 10000: 흔들림 1회 성공.
 - 판정자는 작성자 본인, 눈가림 없음. 시도는 연속으로 했다.
 - 흔들림 갑판: 기본 정현파 12 mm, 주기 2.5 s(`act/deck_shaker.py`). [세게 흔들기]는 16 mm. 실행마다 어떤 설정이었는지는 기록되지 않았다.
-- act_twin_v4는 정지 시범(plug_static 0~68)만으로 학습했다.
+- act_twin_v4는 정지 시범(plug_static 0\~68)만으로 학습했다.
 
 ## 1-2. 대회 뒤 분석 / After-hackathon analysis (2026-11-15, 오프라인과 시뮬레이션, 새 실물 숫자 없음)
 | 주장 / Claim | 숫자 / Number | 조건 / Conditions | 상태 | 출처 / Source |
 |---|---|---|---|---|
 | 재생 확인 / replay check | 다시 계산한 묶음과 실제 관절 평균 차 1.36 눈금(경계를 반 묶음 어긋나게 두면 3.39), 묶음 시작 1, 지연 3프레임 | 실행 20261110_031451(act_twin_v4 1천, 흔들림 성공) | 오프라인 | `outputs/research/replay_20261110_031451.json` |
-| 보정이 짝 차이를 줄임 / calibration shrinks paired gap | 트윈 체크포인트 14개 모두 보정 후 < 보정 전. 접근과 꽂기 구간 14~25 mm 대 21~34 mm, 접근 초반 21~46 mm 대 29~93 mm | 학습에 안 쓴 실물 에피소드 25개(plug_static 69~93), 같은 state, 1초 뒤 핀 끝, 에피소드 부트스트랩 | 오프라인 | `outputs/research/offline_eval.json`, `offline_eval_early.json` |
-| 오래 학습하면 짝 차이가 커짐 / gap grows with training | 스피어만 순위 상관 v2 0.76~0.95, v4 0.25~0.9 | 점 8개(v2), 5개(v4). 경향으로만 | 오프라인 | 같음 |
+| 보정이 짝 차이를 줄임 / calibration shrinks paired gap | 트윈 체크포인트 14개 모두 보정 후 < 보정 전. 접근과 꽂기 구간 14\~25 mm 대 21\~34 mm, 접근 초반 21\~46 mm 대 29\~93 mm | 학습에 안 쓴 실물 에피소드 25개(plug_static 69\~93), 같은 state, 1초 뒤 핀 끝, 에피소드 부트스트랩 | 오프라인 | `outputs/research/offline_eval.json`, `offline_eval_early.json` |
+| 오래 학습하면 짝 차이가 커짐 / gap grows with training | 스피어만 순위 상관 v2 0.76\~0.95, v4 0.25\~0.9 | 점 8개(v2), 5개(v4). 경향으로만 | 오프라인 | 같음 |
 | 사람 시범과의 오차는 성패 지표로 못 씀 / demo error not predictive | 트윈 정책: 실물 화면 대 회색 화면 차이 중앙값 0.9 mm(늦은 구간). 실물 화면 모델: 접근 초반 44 대 82 mm(학습에 쓴 에피소드라 참고값) | 같음 | 오프라인 | `outputs/research/offline_summary.json` |
 | 시험 때 앞 카메라 시점이 다름 / test camera view differs | 시범 녹화(plug_static, plug_train_v4)는 시점 A, 배 위 시험 실행은 시점 B(세로 약 45 px 이동, 회전과 확대도 섞임, 정확한 변환은 못 구함) | 첫 장면 비교, 위상 상관 | 오프라인 | `outputs/research/front_view_shift.png` |
-| 카메라 의존도 / camera reliance | 1초 뒤 동작 변화: 트윈 모델 손목 가림 16.8 mm, 앞 가림 8.2 mm, 앞 ±45 px 3.1~4.5 mm. 실물 모델 21.5, 18.4, 3.9~4.4 mm | 배 위 시험 실행 기록의 실제 입력(트윈 26회, 실물 47회) | 오프라인 | `outputs/research/camera_reliance.json` |
+| 카메라 의존도 / camera reliance | 1초 뒤 동작 변화: 트윈 모델 손목 가림 16.8 mm, 앞 가림 8.2 mm, 앞 ±45 px 3.1\~4.5 mm. 실물 모델 21.5, 18.4, 3.9\~4.4 mm | 배 위 시험 실행 기록의 실제 입력(트윈 26회, 실물 47회) | 오프라인 | `outputs/research/camera_reliance.json` |
 | 보정만 다른 대조 모델 / calibration-only controls | 접근과 꽂기 구간, 실물 화면에서 사람 시범과의 차이: 보정 후 40.2 대 보정 전 45.6 mm(같은 시드 차 -5.6, -4.8, -5.6). 회색 화면 대비 실물 화면의 손해: 2.5 대 10.6 mm(같은 시드 차 -9.9, -7.6, -6.9). 접근 초반은 오차 77.9 대 83.6 mm, 손해는 섞임 | v2 2만 스텝에서 같은 증강 시드(1000)로 1천 스텝, 학습 시드 3개. 모델 `~/act_runs/ctl_{c1000,nc1000}_s*` | 오프라인 | `outputs/research/control_report.json` |
 | 기다림 조건은 효과 없음 / calm gate has no effect | 4/6/8 cm 같은 파도 300쌍에서 켬과 끔의 결과가 다른 파도 0개 | 원래 제어기 run_trial, gate_speed 무한대로 끔 | 시뮬레이션 | 대화 기록 2026-11-15, `tools/research/chunk_report.py`(재구현에서도 같음) |
 | 묶음 실행 간격 / replanning interval | 6 cm: 예측 90 → 35%, 따라가기 47 → 25%(H 0.02 → 3.3 s). 8 cm: 69 → 10%, 25 → 7% | 각본 묶음 제어기, 같은 시드 100개. H = 0.02는 기존 결과(88, 46%)와 맞음 | 시뮬레이션 | `outputs/research/chunk_study.json`, `chunk_report.json` |
@@ -77,7 +77,7 @@ Every number in the portfolio (README, web page, PDF, résumé) comes from this 
 | 10/31 | 첫 커밋, 현측 옆 꽂기 배치 결정 / first commit, side-insertion layout |
 | 11/1 | Isaac Sim 5.1 첫 실행, 30회 실험 / first Isaac runs |
 | 11/2 | Isaac 시범 ACT(시뮬 안 20/20), UR10e 확대 시각화, 실물 키트 시작 |
-| 11/3~11/5 | 카메라, 그리퍼 덮개 문제 해결, 원격조종 녹화, 녹화 화면 / camera + cover fixes, recording GUI |
+| 11/3\~11/5 | 카메라, 그리퍼 덮개 문제 해결, 원격조종 녹화, 녹화 화면 / camera + cover fixes, recording GUI |
 | 11/6 | **실물 첫 자율 꽂기**(정지 소켓), 하루 56커밋 / first autonomous insertion |
 | 11/8 | 승선, 기준선 태그 `boarding-20261108` / boarding baseline |
 | 11/9 | 선상 실물 측정, 포토박스 Isaac 트윈 구축 / onboard tests, photobox twin |
@@ -93,6 +93,6 @@ Every number in the portfolio (README, web page, PDF, résumé) comes from this 
 - 개발 방식 / how it was built: AI 코딩 에이전트(Claude Code)를 지휘해 11일 안에 하위 시스템 4개를 통합. 방향, 실험 설계, 판정, 하드웨어 디버깅, 주장 검증은 직접 했다.
 
 ## 5. 규모 / Scale
-- Python 77개 파일, 11,332줄 / 77 files, 11,332 lines; main 113 commits (193 all branches), 2026-10-31 ~ 11-10 (11일 / 11 days). 발표의 '22일'은 예선부터 센 기간
+- Python 77개 파일, 11,332줄 / 77 files, 11,332 lines; main 113 commits (193 all branches), 2026-10-31 \~ 11-10 (11일 / 11 days). 발표의 '22일'은 예선부터 센 기간
 - 실물 시범 134개(정지 94, 흔들림 40), 트윈 렌더 에피소드 69개(30,920장면), 실물 실행 기록 106회
 - 문제 기록 19건(원인과 해결) / 19 logged hardware-software incidents: `docs/troubleshooting.md`
