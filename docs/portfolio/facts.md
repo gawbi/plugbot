@@ -57,7 +57,7 @@ Every number in the portfolio (README, web page, PDF, résumé) comes from this 
 | 기다림 조건은 효과 없음 / calm gate has no effect | 4/6/8 cm 같은 파도 300쌍에서 켬과 끔의 결과가 다른 파도 0개 | 원래 제어기 run_trial, gate_speed 무한대로 끔 | 시뮬레이션 | 대화 기록 2026-11-15, `tools/research/chunk_report.py`(재구현에서도 같음) |
 | 묶음 실행 간격 / replanning interval | 6 cm: 예측 90 → 35%, 따라가기 47 → 25%(H 0.02 → 3.3 s). 8 cm: 69 → 10%, 25 → 7% | 각본 묶음 제어기, 같은 시드 100개. H = 0.02는 기존 결과(88, 46%)와 맞음 | 시뮬레이션 | `outputs/research/chunk_study.json`, `chunk_report.json` |
 | 짝 검정 / paired tests | McNemar p: 4 cm 0.0018, 6 cm 1.3e-10, 8 cm 1.7e-8 | 같은 시드 100개 | 시뮬레이션 | `outputs/research/stats.json` |
-| 갑판 진폭 / deck amplitude | 기록에서 잴 수 없음(앞 카메라가 갑판과 함께 움직임). 주기 약 2.47 s가 흔들림 실행 40회 중 22회에서 잡힘 | 앞 카메라 소켓 추적 | 오프라인 | `outputs/research/deck_motion.json` |
+| 갑판 진폭 / deck amplitude | 기록에서 잴 수 없음(앞 카메라가 갑판과 함께 움직임). 주기 2.4\~2.5 s가 잡힌 것은 흔들림 실행 40회 중 19회(사람 시범 정책 27회 중 먼저 돌린 18회, 트윈 정책 13회 중 1회)와 정지로 적힌 실행 2회이고, 이때 화면 속 왕복 폭은 4.4\~5.7 mm. 나머지 흔들림 21회는 1.5 mm 이하로 정지 실행과 구별되지 않아 갑판이 움직였는지 확인할 수 없음. 요약의 22회에는 주기 1.2초대 3회가 들어 있음(2026-12-31 다시 셈) | 앞 카메라 소켓 추적 | 오프라인 | `outputs/research/deck_motion.json` |
 
 ## 2. 쓰면 안 되는 말 / Do not claim
 - 실물 산업용 로봇(UR10e)으로 했다 / ran on a real industrial robot → **Isaac 시뮬레이션만**
