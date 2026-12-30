@@ -12,7 +12,7 @@ Every number in the portfolio (README, web page, PDF, résumé) comes from this 
 | Real-to-Real, 정지 소켓 / static socket | 20/20 (95% CI 84~100%) | ACT `act_real_v4` 80k steps, 사람 원격조종 시범 134개 / 134 human teleop demos | 실물 확인 | `outputs/real_results.json`, `outputs/real_results_chart.png` |
 | Real-to-Real, 흔들림 소켓 / moving socket | 27/27 (88~100%) | 같은 모델, 흔들림 갑판 / same model, servo-driven shaking deck | 실물 확인 | 같음 |
 | Sim-to-Real, 정지 소켓 | 20/20 (84~100%) | ACT `act_twin_v4`: 트윈 렌더로만 학습한 `act_twin_v2`(2만 스텝, 보정 전 렌더)에서 보정 후 렌더로 1천 스텝 추가 학습. 실물 사진 0장 / fine-tuned 1k steps on calibrated twin renders from a 20k-step twin-only model; zero real images | 실물 확인 | 같음 |
-| Sim-to-Real, 흔들림 소켓 | 19/20 (76~99%) | 같은 모델(act_twin_v4 1k, 사용자 확인 2026-11-14) / same model | 실물 확인 | 같음 |
+| Sim-to-Real, 흔들림 소켓 | 19/20 (76~99%) | 같은 모델(act_twin_v4 1k, 2026-11-14 직접 확인) / same model | 실물 확인 | 같음 |
 | 합계 / Totals | R2R 47/47 (92~100%), S2R 39/40 (87~100%) | R2R은 이 노트북 기록(실행 기록 59개, 판정 47회, 판정 없음 12개 가운데 7개는 저장 화면 2장 이하, 5개는 끝까지 실행), S2R은 두 노트북 합산. 2026-11-09~10 선상 / R2R from this laptop's logs (59 run records, 47 judged; of the 12 unjudged, 7 hold two frames or fewer and 5 are full-length), S2R two laptops combined, aboard ship | 실물 확인 | 같음 |
 | 더 학습한 트윈 모델은 실패 / longer sim training failed | v4 1천 정지 13/13(이 노트북) 대 2k, 3k, 4k 각 0/1, Fisher 정확 검정 단측 p ≈ 0.002 | 같은 데이터로 학습만 더 함. 2k~4k 판정은 실행 뒤에 붙임(retro) / same data, more steps | 실물 확인(소수) | `outputs/research/rollout_audit.json` |
 | 보정 전 트윈 모델 / uncalibrated twin (act_twin_v2) | 5천, 7,500 스텝 정지 각 1/1 성공. 1만~2만 스텝은 오른쪽 아래 약 5 mm에 박힘 | 1만~2만은 사용자 현장 관찰, 판정 파일 없음(실행 11회 기록만) | 실물 관찰 | `outputs/research/rollout_audit.json`, 대화 기록 2026-11-10 |

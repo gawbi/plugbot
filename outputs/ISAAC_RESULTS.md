@@ -94,7 +94,7 @@ Isaac 판정은 충돌 뒤에도 시행을 계속하므로, 'Isaac' 열에는 �
 | 증상 | 원인 | 고침 |
 |---|---|---|
 | Isaac 시작 때 `libxml2.so.2`, `libOpenGL.so.0` 없음, URDF 가져오기 실패 | Ubuntu 26.04(Isaac 5.1 지원 OS 밖)에 없는 라이브러리 | Ubuntu 24.04의 libxml2, libicu74, libGLU와 26.04 libopengl0를 `~/isaacsim_compat/lib`에 풀고 `LD_LIBRARY_PATH`에 넣음(`setup_gpu.sh`, `make_showreel.sh`). 시스템은 건드리지 않음 |
-| 앱 시작 직후 `librtx.scenedb` 세그폴트 | 드라이버 595 | 드라이버를 580-open으로 내림(사용자가 설치) |
+| 앱 시작 직후 `librtx.scenedb` 세그폴트 | 드라이버 595 | 드라이버를 580-open으로 내림(직접 설치) |
 | pip 설치판이 사용권 동의에서 멈춤 | `setup_gpu.sh`가 동의 환경변수보다 먼저 `import isaacsim` 확인 | 순서를 바꿈 |
 | Webcam, ShowCam 사진이 엉뚱한 곳을 찍음, 선박이 안 움직일 수 있음 | 참조한 장면의 기본 프림 `World`는 `/World/Env` 바로 아래로 붙는데 스크립트는 `/World/Env/World/...`를 씀 | 경로를 `/World/Env/...`로 |
 | 정지 소켓도 시간 초과, 팔이 0.27 rad 처짐 | (1) inertial 없는 좌표 링크 `plug_tip`, `wrist_cam_link`에 PhysX 기본 질량 1 kg씩 (2) URDF 가져오기 기본 드라이브가 acceleration 방식(강성 × 관성)이라 가벼운 팔에서 강성이 약 3 N m/rad | 두 링크 질량을 1e-6 kg으로, 드라이브를 force 방식으로(MuJoCo position 액추에이터와 같음). 오차 0.27 → 0.0005 rad, 정지 소켓 0/1 → 30/30 |
